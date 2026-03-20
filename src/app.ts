@@ -61,7 +61,7 @@ app.use(
       const allowedOrigins = [
         "http://localhost:5173", // Web Frontend (Local)
         "http://192.168.1.5:5173", // Network IP (Agar phone se test kar rahe ho)
-        "https://your-production-domain.com", // Production URL
+        "https://farmer-marketplace-admin.vercel.app", // Production URL
       ];
 
       if (!origin || allowedOrigins.includes(origin)) {
