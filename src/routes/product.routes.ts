@@ -18,9 +18,17 @@ router.get("/:id",productController.getProduct);
 const farmerMiddleware = [isAuthenticated, authorizeRoles(UserRole.FARMER)] as RequestHandler[];;
 
 router.post("/create", farmerMiddleware, uploadImages, productController.createProductController);
+router.post(
+  '/generate-description',
+  farmerMiddleware,  // ✅ Sirf logged-in user kar sake
+  productController.generateDescription
+);
 router.get("/my/listings", farmerMiddleware,productController.getMyProducts);
 router.patch("/:id", farmerMiddleware, productController.updateProductController);
 router.delete("/:id", farmerMiddleware, productController.deleteProductController);
 router.patch("/:id/status", isAuthenticated, productController.updateProductStatus)
+
+
+// POST /api/products/generate-description
 
 export default router;

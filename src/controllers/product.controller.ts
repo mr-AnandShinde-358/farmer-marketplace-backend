@@ -8,6 +8,7 @@ import * as productService from "../services/product.services";
 import { uploadProductImages, deleteProductImages } from "../services/imagekit.service";
 import type { CreateProductBody, ProductImage, UpdateProductBody } from "../schema/product.schema";
 import { IImage } from "../models/product.model";
+import { generateProductDescription } from "../services/gemini.service";
 
 // create products
 
@@ -198,3 +199,34 @@ export const updateProductStatus = catchAsync(
 
     }
 )
+
+
+
+export const generateDescription = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const { productName } = req.body;
+    // console.log("backend called",productName)
+
+    // Validation
+    if (!productName || typeof productName !== 'string') {
+      res.status(400).json({ error: 'Product name required' });
+      return;
+    }
+
+    if (productName.trim().length === 0) {
+      res.status(400).json({ error: 'Product name cannot be empty' });
+      return;
+    }
+
+    // Generate description
+    const description = await generateProductDescription(productName);
+
+    res.json({ description });
+  } catch (error) {
+    console.error('Generate description error:', error);
+    res.status(500).json({ error: 'Failed to generate description' });
+  }
+};
